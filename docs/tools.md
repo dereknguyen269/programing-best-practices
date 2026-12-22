@@ -25,28 +25,28 @@
 - [Bash Best Practices](https://bertvv.github.io/cheat-sheets/Bash.html)
 - [progrium/bashstyle](https://github.com/progrium/bashstyle)
 - [Best Practices for Bash Scripts](https://hyperskill.org/learn/step/19230)
-- [Shell Style Guide (Google)](https://google.github.io/styleguide/shellguide.html) — *🏢 *Google Official*
+- [Shell Style Guide (Google)](https://google.github.io/styleguide/shellguide.html) — *Google Official*
 
 ## Biome
 
-- [Biome Getting Started](https://biomejs.dev/guides/getting-started/) — *🏢 *Biome Official*
-- [Biome Configuration Guide](https://biomejs.dev/reference/configuration/) — *🏢 *Biome Official*
-- [Biome Linter Rules](https://biomejs.dev/linter/) — *🏢 *Biome Official*
-- [Biome vs ESLint/Prettier Migration](https://biomejs.dev/guides/migrate-eslint-prettier/) — *🏢 *Biome Official*
+- [Biome Getting Started](https://biomejs.dev/guides/getting-started/) — *Biome Official*
+- [Biome Configuration Guide](https://biomejs.dev/reference/configuration/) — *Biome Official*
+- [Biome Linter Rules](https://biomejs.dev/linter/) — *Biome Official*
+- [Biome vs ESLint/Prettier Migration](https://biomejs.dev/guides/migrate-eslint-prettier/) — *Biome Official*
 
 ## Turborepo
 
-- [Turborepo Getting Started](https://turbo.build/repo/docs) — *🏢 *Vercel Official*
-- [Turborepo Configuration Guide](https://turbo.build/repo/docs/reference/configuration) — *🏢 *Vercel Official*
-- [Turborepo Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) — *🏢 *Vercel Official*
-- [Migrating to Turborepo](https://turborepo.com/docs/guides/migrating-from-nx) — *🏢 *Vercel Official*
+- [Turborepo Getting Started](https://turbo.build/repo/docs) — *Vercel Official*
+- [Turborepo Configuration Guide](https://turbo.build/repo/docs/reference/configuration) — *Vercel Official*
+- [Turborepo Remote Caching](https://turbo.build/repo/docs/core-concepts/remote-caching) — *Vercel Official*
+- [Migrating to Turborepo](https://turborepo.com/docs/guides/migrating-from-nx) — *Vercel Official*
 
 ## Nx
 
-- [Nx Getting Started](https://nx.dev/getting-started/intro) — *🏢 *Nx Official*
-- [Nx Best Practices Guide](https://nx.dev/recipes/enforce-module-boundaries) — *🏢 *Nx Official*
-- [Nx Monorepo Patterns](https://nx.dev/concepts/decisions/overview) — *🏢 *Nx Official*
-- [Nx vs Turborepo Trade-offs](https://nx.dev/docs/kb/nx-vs-turborepo) — *🏢 *Nx Official*
+- [Nx Getting Started](https://nx.dev/getting-started/intro) — *Nx Official*
+- [Nx Best Practices Guide](https://nx.dev/recipes/enforce-module-boundaries) — *Nx Official*
+- [Nx Monorepo Patterns](https://nx.dev/concepts/decisions/overview) — *Nx Official*
+- [Nx vs Turborepo Trade-offs](https://nx.dev/docs/kb/nx-vs-turborepo) — *Nx Official*
 
 ## General Testing
 

@@ -3,12 +3,14 @@ name: Link Check
 # Fails a pull request when a Markdown link is genuinely dead, so broken
 # resources never reach master. A 403 from the runner is not proof of a dead
 # page -- many sites refuse datacenter IPs -- so failures are cross-checked
-# against the Wayback Machine and only confirmed 404s fail the build.
+# against the Wayback Machine; only current 404/410 responses fail the build.
 
 on:
   pull_request:
     paths:
       - "**/*.md"
+      - "data/resources.csv"
+      - "scripts/generate_catalog.py"
       - "scripts/validate_links.py"
       - "scripts/link_check_config.json"
       - ".github/workflows/link-check.yml"
@@ -16,6 +18,8 @@ on:
     branches: [master]
     paths:
       - "**/*.md"
+      - "data/resources.csv"
+      - "scripts/generate_catalog.py"
       - "scripts/validate_links.py"
       - "scripts/link_check_config.json"
   schedule:

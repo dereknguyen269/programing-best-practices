@@ -48,28 +48,30 @@ replacements = {
     "https://github.com/palantir/gradle-baseline/blob/develop/docs/best-practices/code-reviews/README.md": "https://github.com/palantir/gradle-baseline/blob/develop/docs/best-practices/code-reviews/readme.md",
 }
 
-updated_files = 0
-for md in glob.glob(os.path.join(REPO_ROOT, "**", "*.md"), recursive=True):
-    with open(md, "r", encoding="utf-8", errors="ignore") as f:
-        content = f.read()
-
-    modified = False
-    # Longest first so a shorter rule can't partially match a longer one.
-    for old_url, new_url in sorted(replacements.items(), key=lambda kv: -len(kv[0])):
-        # Match the URL as a whole token. Plain substring replacement is not
-        # idempotent: an archive.org wrapper still contains the original URL,
-        # and ".../router" is a prefix of ".../routers", so a second run would
-        # re-match and corrupt already-fixed links.
-        pattern = re.compile(
-            r"(?<![A-Za-z0-9/_.\-])" + re.escape(old_url) + r"(?![A-Za-z0-9/_.\-])"
-        )
-        content, count = pattern.subn(lambda m: new_url, content)
-        if count:
-            modified = True
-
-    if modified:
-        with open(md, "w", encoding="utf-8") as f:
-            f.write(content)
-        updated_files += 1
-
-print(f"Total files updated: {updated_files}")
+if __name__ == "__main__":
+    import csv
+    import subprocess
+    import sys
+    path=os.path.join(REPO_ROOT,"data","resources.csv")
+    with open(path,encoding="utf-8",newline="") as f:
+        rows=list(csv.DictReader(f))
+    changed=0
+    by_url={}
+    for r in rows:
+        new=replacements.get(r["url"],r["url"])
+        if new != r["url"]:
+            r["url"]=new
+            r["last_verified"]=""
+            changed+=1
+        if new in by_url:
+            old=by_url[new]
+            old["related_topics"]="; ".join(dict.fromkeys(filter(None,[old["related_topics"],r["language_or_topic"],r["related_topics"]])))
+        else:
+            by_url[new]=r
+    if changed:
+        with open(path,"w",encoding="utf-8",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=list(rows[0]),lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(by_url.values())
+    subprocess.run([sys.executable,os.path.join(REPO_ROOT,"scripts","generate_catalog.py")],check=True)
+    print(f"Updated {changed} catalog URLs.")
