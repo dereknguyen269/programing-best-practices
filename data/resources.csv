@@ -172,7 +172,7 @@ database,PostgreSQL,Best Practices for Designing PostgreSQL Databases,https://ap
 database,MySQL,MySQL Performance Best Practices,https://dev.mysql.com/doc/refman/8.0/en/optimization.html,,,community,unspecified,,,unknown
 database,MySQL,MySQL Security Best Practices,https://dev.mysql.com/doc/refman/8.0/en/security-guidelines.html,,,community,unspecified,,,unknown
 database,NoSQL,10 NoSQL Data Modeling Best Practices,https://climbtheladder.com/10-nosql-data-modeling-best-practices/,,,community,unspecified,,,unknown
-database,NoSQL,MongoDB Schema Design Best Practices,https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/,,,community,unspecified,,,unknown
+database,NoSQL,MongoDB Data Modeling Best Practices,https://www.mongodb.com/docs/manual/data-modeling/best-practices/,MongoDB Official,,official,unspecified,,2026-12-23,unknown
 database,NoSQL,11 MongoDB Security Features & Best Practices,https://satoricyber.com/mongodb-security/11-mongodb-security-features-and-best-practices/,,,community,unspecified,,,unknown
 database,Prisma,Prisma Best Practices (Official),https://www.prisma.io/docs/orm/prisma-client/queries/crud,Prisma Official,,official,unspecified,,,unknown
 database,Prisma,Prisma Data Modeling Guide,https://www.prisma.io/docs/orm/prisma-schema/data-model,Prisma Official,,official,unspecified,,,unknown
