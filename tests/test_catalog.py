@@ -12,7 +12,9 @@ ROOT=Path(__file__).resolve().parents[1]
 SKILL=ROOT/'skills/best-practices'
 
 def run(*args, **kwargs):
-    return subprocess.run([sys.executable,*map(str,args)],capture_output=True,text=True,**kwargs)
+    # Use the same UTF-8 stream encoding on Windows, macOS and Linux.
+    env={**os.environ,'PYTHONIOENCODING':'utf-8'}
+    return subprocess.run([sys.executable,*map(str,args)],capture_output=True,encoding='utf-8',env=env,**kwargs)
 
 def module(path,name):
     spec=spec_from_file_location(name,path)
@@ -50,10 +52,10 @@ class CatalogTests(unittest.TestCase):
     def test_nonexistent(self):
         self.assertEqual(self.search('zxqvnonexistent')['count'],0)
     def test_plugin(self):
-        market=json.loads((ROOT/'.claude-plugin/marketplace.json').read_text());plugin=json.loads((ROOT/'.claude-plugin/plugin.json').read_text())
+        market=json.loads((ROOT/'.claude-plugin/marketplace.json').read_text(encoding='utf-8'));plugin=json.loads((ROOT/'.claude-plugin/plugin.json').read_text(encoding='utf-8'))
         self.assertEqual(plugin['name'],market['plugins'][0]['name'])
-        self.assertIn(plugin['name']+'@'+market['name'],(ROOT/'README.md').read_text())
-        self.assertIn('name: best-practices',(SKILL/'SKILL.md').read_text())
+        self.assertIn(plugin['name']+'@'+market['name'],(ROOT/'README.md').read_text(encoding='utf-8'))
+        self.assertIn('name: best-practices',(SKILL/'SKILL.md').read_text(encoding='utf-8'))
         self.assertNotIn('commands',market['plugins'][0])
 
 class InstallTests(unittest.TestCase):
@@ -68,22 +70,22 @@ class InstallTests(unittest.TestCase):
                 r=run(dest/'scripts/search.py','python style guide','--json',cwd=temp)
                 self.assertEqual(r.returncode,0,r.stderr)
                 self.assertTrue(json.loads(r.stdout)['results'])
-            saved=root/m.DEST_MAP['claude']/'mine.txt';saved.write_text('keep')
+            saved=root/m.DEST_MAP['claude']/'mine.txt';saved.write_text('keep',encoding='utf-8')
             r=run(ROOT/'scripts/install-skill.py',root,'--mode','all')
-            self.assertNotEqual(r.returncode,0);self.assertEqual(saved.read_text(),'keep')
+            self.assertNotEqual(r.returncode,0);self.assertEqual(saved.read_text(encoding='utf-8'),'keep')
             self.assertEqual(run(ROOT/'scripts/install-skill.py',root,'--mode','all','--force').returncode,0)
     def test_local_cache_and_traversal(self):
         m=module(ROOT/'scripts/install-skill.py','installer_content')
         with tempfile.TemporaryDirectory() as temp:
             base=Path(temp);source=base/'source';source.mkdir();cache=source/'content';cache.mkdir()
-            (cache/'x.md').write_text('# Python\nfixture token')
-            (cache/'index.json').write_text(json.dumps({'x':{'title':'Python','file':'content/x.md','category':'Python'}}))
+            (cache/'x.md').write_text('# Python\nfixture token',encoding='utf-8')
+            (cache/'index.json').write_text(json.dumps({'x':{'title':'Python','file':'content/x.md','category':'Python'}}),encoding='utf-8')
             target=base/'target';target.mkdir()
             m.REPO_ROOT=source;m.install(target,list(m.DEST_MAP),include_content=True)
             for rel in m.DEST_MAP.values():
                 r=run(target/rel/'scripts/search.py','fixture','--content','--json',cwd=base)
                 self.assertEqual(r.returncode,0,r.stderr);self.assertEqual(json.loads(r.stdout)['count'],1)
-            (cache/'index.json').write_text(json.dumps({'x':{'file':'../outside'}}))
+            (cache/'index.json').write_text(json.dumps({'x':{'file':'../outside'}}),encoding='utf-8')
             with self.assertRaises(ValueError): m.install(target,['claude'],force=True,include_content=True)
             self.assertTrue((target/m.DEST_MAP['claude']/'SKILL.md').is_file())
     @unittest.skipIf(os.name=='nt','symlink requires Windows privilege')

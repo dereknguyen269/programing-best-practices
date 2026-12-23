@@ -156,7 +156,7 @@ The downloaded cache is local, not committed; only use it subject to the origina
 
 - **MySQL**: [MySQL Performance Best Practices](https://dev.mysql.com/doc/refman/8.0/en/optimization.html) · [MySQL Security Best Practices](https://dev.mysql.com/doc/refman/8.0/en/security-guidelines.html)
 
-- **NoSQL**: [10 NoSQL Data Modeling Best Practices](https://climbtheladder.com/10-nosql-data-modeling-best-practices/) · [MongoDB Schema Design Best Practices](https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/) · [11 MongoDB Security Features & Best Practices](https://satoricyber.com/mongodb-security/11-mongodb-security-features-and-best-practices/)
+- **NoSQL**: [10 NoSQL Data Modeling Best Practices](https://climbtheladder.com/10-nosql-data-modeling-best-practices/) · [MongoDB Data Modeling Best Practices](https://www.mongodb.com/docs/manual/data-modeling/best-practices/) · [11 MongoDB Security Features & Best Practices](https://satoricyber.com/mongodb-security/11-mongodb-security-features-and-best-practices/)
 
 - **Prisma**: [Prisma Best Practices (Official)](https://www.prisma.io/docs/orm/prisma-client/queries/crud) · [Prisma Data Modeling Guide](https://www.prisma.io/docs/orm/prisma-schema/data-model) · [Prisma Performance Optimization](https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance) · [Prisma Security Best Practices](https://www.prisma.io/docs/orm/prisma-client/deployment)
 

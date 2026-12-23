@@ -2,7 +2,7 @@
   "manifest": {
     "version": "2.0.0",
     "count": 272,
-    "catalog_sha256": "1f4dfab8dd670e4f84590e5cc0807def653e5fe8434fd69c747e65c3fb7474d7"
+    "catalog_sha256": "f5c950bba734dec7ecadaba9781579f95d48c427d05f9e0a0803fb4de49a93e0"
   },
   "resources": [
     {
@@ -2257,14 +2257,14 @@
     {
       "category": "database",
       "language_or_topic": "NoSQL",
-      "title": "MongoDB Schema Design Best Practices",
-      "url": "https://www.mongodb.com/developer/products/mongodb/mongodb-schema-design-best-practices/",
-      "org": "",
+      "title": "MongoDB Data Modeling Best Practices",
+      "url": "https://www.mongodb.com/docs/manual/data-modeling/best-practices/",
+      "org": "MongoDB Official",
       "related_topics": "",
-      "authority": "community",
+      "authority": "official",
       "difficulty": "unspecified",
       "version": "",
-      "last_verified": "",
+      "last_verified": "2026-12-23",
       "license": "unknown"
     },
     {
