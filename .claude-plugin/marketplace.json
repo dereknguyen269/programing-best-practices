@@ -1,25 +1,24 @@
 {
   "name": "programming-best-practices",
   "owner": {
-    "name": "Derek Nguyen",
-    "email": "dereknguyen269@gmail.com"
+    "name": "Derek Nguyen"
   },
   "metadata": {
     "description": "Curated coding standards, style guides, and best practices across 30+ programming languages and frameworks",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "pluginRoot": "./"
   },
   "plugins": [
     {
       "name": "best-practices-kb",
       "source": "./",
-      "description": "Auto-invoked skills and slash commands for coding standards, style guides, and best practices across 30+ languages. References resources from Airbnb, Google, Uber, OWASP, and more.",
-      "version": "1.0.0",
+      "description": "Search a curated, versioned programming resource catalog with an offline skill.",
+      "version": "2.0.0",
       "author": {
         "name": "Derek Nguyen"
       },
       "homepage": "https://github.com/dereknguyen269/programing-best-practices",
-      "license": "CC0-1.0",
+      "license": "Unlicense",
       "keywords": [
         "best-practices",
         "style-guide",
@@ -29,10 +28,7 @@
         "coding-standards"
       ],
       "category": "code-quality",
-      "strict": false,
-      "commands": [
-        "./commands/"
-      ]
+      "strict": false
     }
   ]
 }

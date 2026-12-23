@@ -103,12 +103,20 @@ if __name__ == "__main__":
     parser.add_argument("--recommend", "-r", action="store_true", help="Get full recommendation (resources + content)")
 
     args = parser.parse_args()
+    if args.max_results < 1:
+        parser.error("--max-results must be positive")
 
     if args.recommend:
         # Full recommendation: search resources + content
-        resource_results = search(args.query, "resource", args.max_results)
+        resource_results = search(args.query, "resource", args.max_results, args.lang)
         content_results = search_content(args.query, args.lang, 3)
-        print(format_recommendation(args.query, resource_results, content_results))
+        if args.json:
+            import json
+            print(json.dumps({"resources":resource_results,"content":content_results},indent=2,ensure_ascii=False))
+        else:
+            print(format_recommendation(args.query, resource_results, content_results))
+        if "error" in resource_results:
+            sys.exit(1)
     elif args.content:
         result = search_content(args.query, args.lang, args.max_results)
         if args.json:
@@ -117,9 +125,12 @@ if __name__ == "__main__":
         else:
             print(format_output(result))
     else:
-        result = search(args.query, args.domain, args.max_results)
+        result = search(args.query, args.domain, args.max_results, args.lang)
         if args.json:
             import json
             print(json.dumps(result, indent=2, ensure_ascii=False))
         else:
             print(format_output(result))
+
+    if not args.recommend and "error" in result:
+        sys.exit(1)

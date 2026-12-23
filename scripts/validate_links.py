@@ -8,16 +8,15 @@ Why "confirmed" rather than "not 200": the check runs from GitHub-hosted
 runners, whose datacenter IPs get 403'd by a long list of sites that serve the
 page perfectly to a browser. Treating 403 as a failure makes the gate red on
 links that are fine (docs.solidjs.com, baeldung.com and toptal.com all returned
-200 locally and 403 from the runner during development). Every failure is
-therefore re-checked against the Wayback Machine before it is reported as
-broken; anything with a recent snapshot is a live page we merely cannot reach.
+200 locally and 403 from the runner during development). Historical snapshots provide context only; a snapshot is not proof a page is live. Transient network failures are unverified.
 
 Buckets:
 
   ok        2xx, or a 3xx that lands on a 2xx
-  blocked   401/403, and the host is in blocked_hosts
+  blocked   401/403 (access refused; not proof of a missing page)
   throttled 429 -- never means the page is gone
-  broken    everything else, including 403/404 that Wayback also lacks
+  broken    HTTP 404/410
+  unverified transient failures or other ambiguous responses
 
 Usage:
     python3 scripts/validate_links.py                # human-readable summary
@@ -153,7 +152,7 @@ def wayback_snapshot(url: str, cfg: dict) -> str | None:
 
     Used to tell 'this site blocks our runner' apart from 'this page is gone'.
     """
-    api = "http://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
+    api = "https://archive.org/wayback/available?url=" + urllib.parse.quote(url, safe="")
     req = urllib.request.Request(api, headers={"User-Agent": USER_AGENT})
     try:
         with urllib.request.urlopen(req, timeout=cfg["timeout_seconds"]) as resp:
@@ -181,13 +180,11 @@ def classify(url: str, status: int, blocked_hosts: set[str], snapshot: str | Non
         return "ok"
     if status in THROTTLED_STATUSES:
         return "throttled"
-    if snapshot:
-        # Reachable by browsers and archived recently: not broken, just refused.
+    if status in BLOCKED_STATUSES:
         return "blocked"
-    host = (urlparse(url).hostname or "").lower()
-    if status in BLOCKED_STATUSES and host_matches(host, blocked_hosts):
-        return "blocked"
-    return "broken"
+    if status in (404, 410):
+        return "broken"
+    return "unverified"
 
 
 def write_report(path: str, results: list[dict], counts: dict[str, int]) -> None:
@@ -199,13 +196,14 @@ def write_report(path: str, results: list[dict], counts: dict[str, int]) -> None
         "",
         f"Checked: {counts['total']} | ok: {counts['ok']} | "
         f"blocked: {counts['blocked']} | throttled: {counts['throttled']} | "
-        f"broken: {counts['broken']}",
+        f"broken: {counts['broken']} | unverified: {counts['unverified']}",
         "",
     ]
     for bucket, title in (
         ("broken", "Broken"),
         ("throttled", "Throttled (429, retry later)"),
         ("blocked", "Blocked (bot protection or unreachable from CI)"),
+        ("unverified", "Unverified (retry later)"),
     ):
         rows = [r for r in results if r["classification"] == bucket]
         lines += [f"## {title}", ""]
@@ -270,7 +268,7 @@ def main() -> int:
                 }
             )
 
-    # Confirm every failure against Wayback before calling it broken.
+    # Check historical availability for ambiguous failures; an archive cannot prove current health.
     candidates = [r for r in results if not 200 <= r["status"] < 300]
     if candidates:
         print(f"Cross-checking {len(candidates)} non-200 URLs against Wayback...")
@@ -294,6 +292,7 @@ def main() -> int:
         "blocked": sum(1 for r in results if r["classification"] == "blocked"),
         "throttled": sum(1 for r in results if r["classification"] == "throttled"),
         "broken": sum(1 for r in results if r["classification"] == "broken"),
+        "unverified": sum(1 for r in results if r["classification"] == "unverified"),
     }
 
     print()
@@ -302,12 +301,14 @@ def main() -> int:
     print(f"OK: {counts['ok']}")
     print(f"Blocked (not reachable from CI, not counted as broken): {counts['blocked']}")
     print(f"Throttled (429, not counted as broken): {counts['throttled']}")
+    print(f"Unverified: {counts['unverified']}")
     print(f"Broken: {counts['broken']}")
 
     for bucket, heading in (
         ("broken", "BROKEN"),
         ("throttled", "THROTTLED (retry later)"),
         ("blocked", "BLOCKED"),
+        ("unverified", "UNVERIFIED (retry later)"),
     ):
         rows = sorted(
             (r for r in results if r["classification"] == bucket), key=lambda r: r["url"]

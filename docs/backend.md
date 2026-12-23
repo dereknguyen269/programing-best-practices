@@ -20,19 +20,21 @@
 - [Rust Style Guide](https://github.com/ubsan/style/blob/master/guide.md) — *@ubsan*
 - [Rust Design Patterns](https://rust-unofficial.github.io/patterns/)
 - [Design Patterns in Rust](https://refactoring.guru/design-patterns/rust) — *Refactoring.Guru*
+- [Rust Book: Async, Await, Futures and Streams](https://doc.rust-lang.org/stable/book/ch17-00-async-await.html) — *Rust language documentation*
+- [Rust Style Guide](https://doc.rust-lang.org/style-guide/) — *Rust language documentation*
 
 ## Java
 
-- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — *🏢 *Google*
-- [Java Best Practices (Oracle)](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html) — *🏢 *Oracle Official*
-- [Effective Java (Joshua Bloch)](https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/) — *🏢 *Industry Standard*
+- [Google Java Style Guide](https://google.github.io/styleguide/javaguide.html) — *Google*
+- [Java Best Practices (Oracle)](https://docs.oracle.com/javase/tutorial/java/javaOO/index.html) — *Oracle Official*
+- [Effective Java (Joshua Bloch)](https://www.oreilly.com/library/view/effective-java-3rd/9780134686097/) — *Industry Standard*
 - [Java Coding Best Practices (Baeldung)](https://www.baeldung.com/java-clean-code) — *@baeldung*
 - [Java Best Practices Guide](https://howtodoinjava.com/java-best-practices/)
-- [Java Performance Tuning](https://docs.oracle.com/en/java/javase/21/performance/) — *🏢 *Oracle Official*
+- [Java Performance Tuning](https://docs.oracle.com/en/java/javase/21/performance/) — *Oracle Official*
 
 ## Kotlin
 
-- [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) — *🏢 *JetBrains Official*
+- [Kotlin Coding Conventions](https://kotlinlang.org/docs/coding-conventions.html) — *JetBrains Official*
 - [Kotlin Style Guide](https://github.com/yole/kotlin-style-guide) — *@yole*
 - [Kotlin Style Guide (Ray Wenderlich)](https://github.com/raywenderlich/kotlin-style-guide) — *@raywenderlich*
 
@@ -48,21 +50,21 @@
 
 ## Node.js
 
-- [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices) — *🏢 *@goldbergyoni (community standard)*
-- [Node.js Security Best Practices](https://nodejs.org/en/learn/getting-started/security-best-practices) — *🏢 *Node.js Official*
-- [Node.js Style Guide (Airbnb fork)](https://github.com/airbnb/javascript) — *🏢 *Airbnb*
-- [Node.js Performance Best Practices](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) — *🏢 *Node.js Official*
-- [Express.js Best Practices (Official)](https://expressjs.com/en/advanced/best-practice-performance.html) — *🏢 *Express Official*
+- [Node.js Best Practices](https://github.com/goldbergyoni/nodebestpractices) — *@goldbergyoni (community standard)*
+- [Node.js Security Best Practices](https://nodejs.org/en/learn/getting-started/security-best-practices) — *Node.js Official*
+- [Node.js Style Guide (Airbnb fork)](https://github.com/airbnb/javascript) — *Airbnb*
+- [Node.js Performance Best Practices](https://nodejs.org/en/learn/getting-started/introduction-to-nodejs) — *Node.js Official*
+- [Express.js Best Practices (Official)](https://expressjs.com/en/advanced/best-practice-performance.html) — *Express Official*
 - [RisingStack Node.js Style Guide](https://github.com/RisingStack/node-style-guide) — *@RisingStack*
 
 ## Python
 
-- [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/) — *🏢 *Python Official*
-- [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html) — *🏢 *Google*
+- [PEP 8 – Style Guide for Python Code](https://peps.python.org/pep-0008/) — *Python Official*
+- [Google Python Style Guide](https://google.github.io/styleguide/pyguide.html) — *Google*
 - [Effective Python (Brett Slatkin)](https://effectivepython.com/)
 - [Best of the Best Practices (BOBP) Guide](https://gist.github.com/sloria/7001839) — *@sloria*
 - [The Hitchhiker's Guide to Python](https://docs.python-guide.org/) — *@kennethreitz*
-- [Design Patterns in Python](https://refactoring.guru/design-patterns/python) — *🏢 *Refactoring.Guru*
+- [Design Patterns in Python](https://refactoring.guru/design-patterns/python) — *Refactoring.Guru*
 - [Python Best Practices (Toptal)](https://www.toptal.com/python/tips-and-practices)
 - [Python Anti-Patterns](https://docs.quantifiedcode.com/python-anti-patterns/)
 
@@ -110,34 +112,32 @@
 ## NestJS
 
 - [Best NestJS Practices and Advanced Techniques](https://dev.to/drbenzene/best-nestjs-practices-and-advanced-techniques-9m0)
-- [NestJS Official Documentation](https://docs.nestjs.com/) — *🏢 *NestJS Official*
+- [NestJS Official Documentation](https://docs.nestjs.com/) — *NestJS Official*
 
 ## GraphQL
 
-- [GraphQL Best Practices (Official)](https://graphql.org/learn/best-practices/) — *🏢 *GraphQL Official*
+- [GraphQL Best Practices (Official)](https://graphql.org/learn/best-practices/) — *GraphQL Official*
 - [Production Ready GraphQL](https://book.productionreadygraphql.com/)
-- [GraphQL Security Cheat Sheet (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html) — *🏢 *OWASP Official*
+- [GraphQL Security Cheat Sheet (OWASP)](https://cheatsheetseries.owasp.org/cheatsheets/GraphQL_Cheat_Sheet.html) — *OWASP Official*
 - [Awesome GraphQL](https://github.com/chentsulin/awesome-graphql) — *@chentsulin*
 
 ## tRPC
 
-- [tRPC Best Practices (Official)](https://trpc.io/docs/server/routers) — *🏢 *tRPC Official*
-- [tRPC React Query Integration](https://trpc.io/docs/client/react) — *🏢 *tRPC Official*
-- [tRPC Security Best Practices](https://trpc.io/docs/server/merging-routers) — *🏢 *tRPC Official*
+- [tRPC Best Practices (Official)](https://trpc.io/docs/server/routers) — *tRPC Official*
+- [tRPC React Query Integration](https://trpc.io/docs/client/react) — *tRPC Official*
+- [tRPC Security Best Practices](https://trpc.io/docs/server/merging-routers) — *tRPC Official*
 
 ## Deno
 
-- [Deno Best Practices (Official)](https://docs.deno.com/) — *🏢 *Deno Official*
-- [Deno Style Guide](https://docs.deno.com/) — *🏢 *Deno Official*
-- [Deno Standard Library](https://jsr.io/@std) — *🏢 *Deno Official*
-- [Deno Security & Permissions](https://docs.deno.com/runtime/fundamentals/security/) — *🏢 *Deno Official*
+- [Deno Best Practices (Official)](https://docs.deno.com/) — *Deno Official*
+- [Deno Standard Library](https://jsr.io/@std) — *Deno Official*
+- [Deno Security & Permissions](https://docs.deno.com/runtime/fundamentals/security/) — *Deno Official*
 
 ## Bun
 
-- [Bun Best Practices (Official)](https://bun.sh/docs) — *🏢 *Bun Official*
-- [Bun Runtime Guide](https://bun.sh/docs/runtime) — *🏢 *Bun Official*
-- [Bun Package Manager](https://bun.sh/docs) — *🏢 *Bun Official*
-- [Bun Test Runner](https://bun.sh/docs/cli/test) — *🏢 *Bun Official*
+- [Bun Best Practices (Official)](https://bun.sh/docs) — *Bun Official*
+- [Bun Runtime Guide](https://bun.sh/docs/runtime) — *Bun Official*
+- [Bun Test Runner](https://bun.sh/docs/cli/test) — *Bun Official*
 
 ## Elixir
 

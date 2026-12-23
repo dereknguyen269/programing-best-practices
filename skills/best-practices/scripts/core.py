@@ -11,14 +11,24 @@ from collections import defaultdict
 
 # ============ CONFIGURATION ============
 DATA_DIR = Path(__file__).parent.parent / "data"
-CONTENT_DIR = Path(__file__).parent.parent.parent.parent / "content"
+SKILL_DIR = Path(__file__).resolve().parents[1]
+def content_dir():
+    local = SKILL_DIR / "content"
+    if (local / "index.json").is_file():
+        return local
+    # Source checkout only; never search arbitrary project content.
+    for root in SKILL_DIR.parents:
+        if (root / "data/resources.csv").is_file() and (root / "scripts/crawler/crawl.py").is_file():
+            return root / "content"
+    return local
+
 MAX_RESULTS = 5
 
 CSV_CONFIG = {
     "resource": {
         "file": "resources.csv",
         "search_cols": ["Title", "Language", "Keywords", "Summary", "Category", "Subcategory"],
-        "output_cols": ["Title", "Language", "Domain", "Authority", "URL", "Keywords", "Summary"],
+        "output_cols": ["Title", "Language", "Domain", "Authority", "URL", "Keywords", "Summary", "Source", "Difficulty", "Version", "Last Verified", "License"],
     },
     "language": {
         "file": "languages.csv",
@@ -100,12 +110,32 @@ def _load_csv(filepath):
         return list(csv.DictReader(f))
 
 
-def _search_csv(filepath, search_cols, output_cols, query, max_results):
+def _search_csv(filepath, search_cols, output_cols, query, max_results, language=None):
     """Search a CSV file using BM25."""
     rows = _load_csv(filepath)
     if not rows:
         return []
     
+    aliases = {"go": "go golang", "golang": "go golang", "js": "javascript", "ts": "typescript", "react": "reactjs", "py": "python"}
+    def normalized(value):
+        value = " ".join(re.findall(r"[a-z0-9#+.]+",value.lower()))
+        return aliases.get(value,value)
+    def matches(row,value):
+        labels=[row.get("Language",""),row.get("Category",""),row.get("Domain","")]
+        return normalized(value) in {normalized(x) for x in labels}
+    detected = normalized(language) if language else None
+    if language:
+        rows = [r for r in rows if matches(r,language)]
+    elif "Language" in rows[0] and "Title" in rows[0]:
+        query_terms = " ".join(BM25().tokenize(query))
+        candidates = sorted({normalized(r["Language"]) for r in rows},key=len,reverse=True)
+        detected = next((x for x in candidates if x and re.search(r"(?<![a-z0-9#+.])"+re.escape(x)+r"(?![a-z0-9#+.])",query_terms)),None)
+        first=BM25().tokenize(query)
+        if not detected and first and first[0] in aliases: detected=aliases[first[0]]
+        if detected:
+            rows=[r for r in rows if normalized(r["Language"])==detected]
+    if not rows:
+        return []
     documents = []
     for row in rows:
         doc_text = " ".join(str(row.get(col, "")) for col in search_cols)
@@ -114,7 +144,19 @@ def _search_csv(filepath, search_cols, output_cols, query, max_results):
     bm25 = BM25()
     bm25.fit(documents)
     scores = bm25.score(query)
-    
+    if "Title" in rows[0]:
+        terms=set(bm25.tokenize(query))
+        topic_terms=terms-set(bm25.tokenize(detected or "")) if detected else set()
+        topic_terms={t for t in topic_terms if aliases.get(t,t)!=detected}
+        for i,row in enumerate(rows):
+            title_terms=set(bm25.tokenize(row["Title"]))
+            if topic_terms and not topic_terms.intersection(set(bm25.tokenize(row.get("Keywords",""))) | title_terms):
+                scores[i]=0
+                continue
+            # Reward exact topic words in titles over broad metadata matches.
+            if scores[i] > 0:
+                scores[i] += len(terms & title_terms) * 2
+                scores[i] *= {"official":1.2,"standard":1.25}.get(row.get("Authority"),1.0)
     ranked = sorted(enumerate(scores), key=lambda x: x[1], reverse=True)
     results = []
     for idx, score in ranked[:max_results]:
@@ -126,7 +168,7 @@ def _search_csv(filepath, search_cols, output_cols, query, max_results):
     return results
 
 
-def search(query, domain=None, max_results=MAX_RESULTS):
+def search(query, domain=None, max_results=MAX_RESULTS, language=None):
     """Search best practices by domain or auto-detect."""
     if domain and domain in CSV_CONFIG:
         config = CSV_CONFIG[domain]
@@ -138,7 +180,7 @@ def search(query, domain=None, max_results=MAX_RESULTS):
     if not filepath.exists():
         return {"error": f"Data file not found: {filepath}. Run generate_csv.py first.", "query": query}
     
-    results = _search_csv(filepath, config["search_cols"], config["output_cols"], query, max_results)
+    results = _search_csv(filepath, config["search_cols"], config["output_cols"], query, max_results, language)
     
     return {
         "domain": domain,
@@ -153,7 +195,8 @@ def search_content(query, language=None, max_results=MAX_RESULTS):
     """Search within crawled content files for deeper answers."""
     import json
     
-    index_file = CONTENT_DIR / "index.json"
+    directory = content_dir()
+    index_file = directory / "index.json"
     if not index_file.exists():
         return {"error": "content/index.json not found. Run the crawler first.", "query": query}
     
@@ -179,8 +222,12 @@ def search_content(query, language=None, max_results=MAX_RESULTS):
     documents = []
     valid_entries = []
     for rid, entry in entries:
-        filepath = Path(__file__).parent.parent.parent.parent / entry.get("file", "")
-        if not filepath.exists():
+        relative = Path(entry.get("file", ""))
+        if relative.is_absolute() or ".." in relative.parts:
+            continue
+        # Canonical entries use content/... relative to the skill or checkout.
+        filepath = (directory.parent / relative).resolve()
+        if not filepath.is_relative_to(directory.resolve()) or not filepath.is_file() or filepath.stat().st_size > 4*1024*1024:
             continue
         try:
             text = filepath.read_text(encoding="utf-8", errors="replace")
@@ -189,7 +236,7 @@ def search_content(query, language=None, max_results=MAX_RESULTS):
                 end = text.find("---", 3)
                 if end != -1:
                     text = text[end + 3:]
-            documents.append(text[:3000])  # First 3000 chars for search
+            documents.append(text[:250000])  # bounded local reference text
             valid_entries.append((rid, entry))
         except Exception:
             continue

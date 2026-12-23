@@ -7,11 +7,10 @@
 
 ## Microservices & Cloud-Native
 
-- [12 Factors for Building Cloud-Native Apps](https://12factor.net/) — *🏢 *Standard*
-- [Microservices Best Practices (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/microservices/) — *🏢 *Microsoft*
-- [Microservices Patterns (Chris Richardson)](https://microservices.io/patterns/index.html) — *🏢 *@crichardson*
-- [Cloud-Native Patterns (CNCF)](https://github.com/cncf/presentations) — *🏢 *CNCF*
-- [The Twelve-Factor App](https://12factor.net/) — *@heroku*
+- [12 Factors for Building Cloud-Native Apps](https://12factor.net/) — *Standard*
+- [Microservices Best Practices (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/microservices/) — *Microsoft*
+- [Microservices Patterns (Chris Richardson)](https://microservices.io/patterns/index.html) — *@crichardson*
+- [Cloud-Native Patterns (CNCF)](https://github.com/cncf/presentations) — *CNCF*
 
 ## Docker
 
@@ -29,11 +28,11 @@
 
 ## API Security
 
-- [API Security Best Practices (Roadmap.sh)](https://roadmap.sh/best-practices/api-security) — *🏢 *Roadmap.sh*
+- [API Security Best Practices (Roadmap.sh)](https://roadmap.sh/best-practices/api-security) — *Roadmap.sh*
 - [API Security Checklist](https://github.com/shieldfy/API-Security-Checklist) — *@shieldfy*
-- [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-header/) — *🏢 *OWASP*
-- [JWT Best Practices (Auth0)](https://auth0.com/blog/ten-things-you-should-know-about-tokens-and-cookies/) — *🏢 *Auth0*
-- [REST API Security Best Practices (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) — *🏢 *Microsoft*
+- [OWASP API Security Top 10](https://owasp.org/API-Security/editions/2023/en/0x00-header/) — *OWASP*
+- [JWT Best Practices (Auth0)](https://auth0.com/blog/ten-things-you-should-know-about-tokens-and-cookies/) — *Auth0*
+- [REST API Security Best Practices (Microsoft)](https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design) — *Microsoft*
 
 ## DevSecOps & Security
 

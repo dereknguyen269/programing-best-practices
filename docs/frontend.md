@@ -22,7 +22,6 @@
 
 ## JavaScript
 
-- [Airbnb JavaScript Style Guide](https://github.com/airbnb/javascript) — *@airbnb*
 - [ES6 Cheatsheet](https://github.com/DrkSephy/es6-cheatsheet) — *@DrkSephy*
 - [Common JavaScript "Gotchas"](https://github.com/stevekwan/best-practices/blob/master/javascript/gotchas.md) — *@stevekwan*
 - [Pragmatic JavaScript Standards](https://github.com/stevekwan/best-practices/blob/master/javascript/best-practices.md) — *@stevekwan*
@@ -55,17 +54,17 @@
 
 ## Vue
 
-- [Vue.js Style Guide (Official)](https://vuejs.org/style-guide/) — *🏢 *Vue.js Official*
-- [Vue 3 Best Practices (Official)](https://vuejs.org/guide/best-practices/performance.html) — *🏢 *Vue.js Official*
-- [Vue 3 Composition API Guide](https://vuejs.org/guide/extras/composition-api-faq) — *🏢 *Vue.js Official*
+- [Vue.js Style Guide (Official)](https://vuejs.org/style-guide/) — *Vue.js Official*
+- [Vue 3 Best Practices (Official)](https://vuejs.org/guide/best-practices/performance.html) — *Vue.js Official*
+- [Vue 3 Composition API Guide](https://vuejs.org/guide/extras/composition-api-faq) — *Vue.js Official*
 - [Vue.js Best Practices](https://learnvue.co/articles/vue-best-practices)
 - [10 Good Practices for Large Vue.js Projects](https://www.telerik.com/blogs/10-good-practices-building-maintaining-large-vuejs-projects)
 - [Vue Best Practices (Awesome Vue)](https://github.com/vuejs/awesome-vue) — *@vuejs*
 
 ## Angular
 
-- [Angular Style Guide (Official)](https://angular.dev/style-guide) — *🏢 *Angular Official*
-- [Angular Coding Style Guide](https://angular.dev/guide/styleguide) — *🏢 *Angular Official*
+- [Angular Style Guide (Official)](https://angular.dev/style-guide) — *Angular Official*
+- [Angular Coding Style Guide](https://angular.dev/guide/styleguide) — *Angular Official*
 - [Angular Best Practices for Enterprise Apps](https://www.angulararchitects.io/en/blog/) — *angular architects*
 - [Angular Performance Checklist](https://github.com/mgechev/angular-performance-checklist) — *@mgechev*
 
@@ -77,23 +76,18 @@
 
 ## Nuxt
 
-- [Nuxt Style Guide (Official)](https://nuxt.com/docs) — *🏢 *Nuxt Official*
+- [Nuxt Style Guide (Official)](https://nuxt.com/docs) — *Nuxt Official*
 - [10 Nuxt Best Practices](https://climbtheladder.com/10-nuxt-best-practices/)
 - [Nuxt Best Practices & Tutorials](https://masteringnuxt.com/blog)
 
 ## Svelte
 
-- [Svelte Best Practices (Official)](https://svelte.dev/docs) — *🏢 *Svelte Official*
-- [Svelte Style Guide](https://svelte.dev/docs/svelte/typescript) — *🏢 *Svelte Official*
-- [SvelteKit Best Practices (Official)](https://svelte.dev/docs) — *🏢 *SvelteKit Official*
-- [Rules of Svelte](https://svelte.dev/docs) — *🏢 *Svelte Official*
-- [Svelte Performance](https://svelte.dev/docs) — *🏢 *Svelte Official*
+- [Svelte Best Practices (Official)](https://svelte.dev/docs) — *Svelte Official*
+- [Svelte Style Guide](https://svelte.dev/docs/svelte/typescript) — *Svelte Official*
 
 ## Solid.js
 
-- [Solid.js Best Practices (Official)](https://docs.solidjs.com/) — *🏢 *SolidJS Official*
-- [Solid.js Style Guide](https://docs.solidjs.com/) — *🏢 *SolidJS Official*
-- [SolidStart Best Practices](https://docs.solidjs.com/) — *🏢 *SolidJS Official*
+- [Solid.js Best Practices (Official)](https://docs.solidjs.com/) — *SolidJS Official*
 
 ## Frontend Performance
 

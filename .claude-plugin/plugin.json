@@ -1,12 +1,12 @@
 {
   "name": "best-practices-kb",
   "description": "Curated coding standards, style guides, and best practices across 30+ programming languages and frameworks. Provides instant access to industry-leading resources from Airbnb, Google, Uber, and more.",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "author": {
     "name": "Derek Nguyen",
     "url": "https://github.com/dereknguyen269"
   },
   "homepage": "https://github.com/dereknguyen269/programing-best-practices",
   "repository": "https://github.com/dereknguyen269/programing-best-practices",
-  "license": "CC0-1.0"
+  "license": "Unlicense"
 }

@@ -27,14 +27,14 @@
 
 ## Prisma
 
-- [Prisma Best Practices (Official)](https://www.prisma.io/docs/orm/prisma-client/queries/crud) — *🏢 *Prisma Official*
-- [Prisma Data Modeling Guide](https://www.prisma.io/docs/orm/prisma-schema/data-model) — *🏢 *Prisma Official*
-- [Prisma Performance Optimization](https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance) — *🏢 *Prisma Official*
-- [Prisma Security Best Practices](https://www.prisma.io/docs/orm/prisma-client/deployment) — *🏢 *Prisma Official*
+- [Prisma Best Practices (Official)](https://www.prisma.io/docs/orm/prisma-client/queries/crud) — *Prisma Official*
+- [Prisma Data Modeling Guide](https://www.prisma.io/docs/orm/prisma-schema/data-model) — *Prisma Official*
+- [Prisma Performance Optimization](https://www.prisma.io/docs/orm/prisma-client/queries/query-optimization-performance) — *Prisma Official*
+- [Prisma Security Best Practices](https://www.prisma.io/docs/orm/prisma-client/deployment) — *Prisma Official*
 
 ## Drizzle ORM
 
-- [Drizzle ORM Best Practices (Official)](https://orm.drizzle.team/docs/guides) — *🏢 *Drizzle Official*
-- [Drizzle Schema Design](https://orm.drizzle.team/docs/sql-schema-declaration) — *🏢 *Drizzle Official*
-- [Drizzle Relations & Joins](https://orm.drizzle.team/docs/rqb) — *🏢 *Drizzle Official*
-- [Drizzle Production Deployment](https://orm.drizzle.team/docs/migrations) — *🏢 *Drizzle Official*
+- [Drizzle ORM Best Practices (Official)](https://orm.drizzle.team/docs/guides) — *Drizzle Official*
+- [Drizzle Schema Design](https://orm.drizzle.team/docs/sql-schema-declaration) — *Drizzle Official*
+- [Drizzle Relations & Joins](https://orm.drizzle.team/docs/rqb) — *Drizzle Official*
+- [Drizzle Production Deployment](https://orm.drizzle.team/docs/migrations) — *Drizzle Official*
